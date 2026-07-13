@@ -117,6 +117,23 @@
             transform: rotateY(180deg);
         }
 
+        /* 액티브 링크 스타일 */
+        .active-link {
+            color: #8bc34a !important;
+            font-weight: 700;
+            position: relative;
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #8bc34a;
+            border-radius: 99px;
+        }
+        
         /* 타이핑 인디케이터 도트 애니메이션 */
         .dot-bounce {
             animation: dotBounce 1.4s infinite ease-in-out;
@@ -164,18 +181,13 @@
 
     <!-- 고성능 플로팅 내비게이션 바 -->
     <header class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-16 z-50 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-lg px-6 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-3">
             <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500 font-serif">So-young.L</span>
             <span class="bg-brandGreen/10 text-brandGreen text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-widest">Growth Mate</span>
         </a>
-        <!-- <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
-            <a href="#hero" class="hover:text-emerald-600 transition-colors">홈</a>
-            <a href="#about" class="hover:text-emerald-600 transition-colors">매력 가치관</a>
-            <a href="#rolling" class="hover:text-emerald-600 transition-colors">롤링 페이퍼</a>
-        </nav> -->
         <!-- 데스크탑 메뉴 -->
         <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
-            <a href="index.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="home">홈</a>
+            <a href="index.html" class="nav-link active-link hover:text-emerald-600 transition-colors" data-page="home">홈</a>
             <a href="archive.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="archive">아카이브</a>
             <a href="lifestyle.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="lifestyle">라이프스타일</a>
         </nav>
@@ -188,7 +200,7 @@
             <button onclick="copyEmail()" class="text-xs bg-slate-900/5 hover:bg-slate-900/10 active:scale-95 text-slate-800 font-bold px-4 py-2 rounded-full border border-slate-900/10 transition-all flex items-center gap-2">
                 <i class="fa-regular fa-envelope"></i> 이메일 복사
             </button>
-            <a href="#rolling" class="text-xs bg-brandGreen text-white font-bold px-4 py-2.5 rounded-full hover:bg-emerald-600 active:scale-95 transition-all shadow-md">
+            <a href="index.html#rolling" class="text-xs bg-brandGreen text-white font-bold px-4 py-2.5 rounded-full hover:bg-emerald-600 active:scale-95 transition-all shadow-md">
                 인사 남기기
             </a>
         </div>
