@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이소영 | Archive</title>
+    
+    <!-- 프리미엄 폰트 패밀리 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- 테일윈드 CSS 라이브러리 탑재 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 아이콘 팩 (FontAwesome) 탑재 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 테일윈드 세부 테마 컬러 확장 설정 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#FFB5C5',
+                        brandGreen: '#8bc34a',
+                        brandMint: '#e0f7fa',
+                        brandYellow: '#fff9db',
+                        darkMain: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 프리미엄 디자인 토큰 스타일 정의 -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 크롬 브라우저 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 3D 원근법 공간 적용 */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        /* 무빙 홀로그램 메시 배경 */
+        .hologram-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 249, 219, 0.75) 0%, rgba(224, 247, 250, 0.6) 50%, rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        .hologram-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.45;
+            mix-blend-mode: color-burn;
+            transition: transform 1.2s cubic-bezier(0.1, 0.8, 0.3, 1);
+            pointer-events: none;
+        }
+
+        /* 글래스모피즘 카드 테마 */
+        .glow-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(139, 195, 74, 0.1);
+            border-color: rgba(139, 195, 74, 0.3);
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        /* 무중력 3D 플로팅 */
+        @keyframes gravityFree {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .floating-art {
+            animation: gravityFree 5s ease-in-out infinite;
+        }
+
+        /* 액티브 링크 스타일 */
+        .active-link {
+            color: #8bc34a !important;
+            font-weight: 700;
+            position: relative;
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #8bc34a;
+            border-radius: 99px;
+        }
+
+        /* 타임라인 축 라인 효과 */
+        .timeline-line {
+            background: linear-gradient(to bottom, #8bc34a 0%, #FFB5C5 50%, #e0f7fa 100%);
+        }
+    </style>
+</head>
+<body class="font-sans text-darkMain bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- 실시간 마우스 추적 및 모션 반응형 오로라/홀로그램 백드롭 -->
+    <div class="hologram-canvas" id="hologramBg">
+        <div class="hologram-orb w-[600px] h-[600px] -top-[10%] -left-[10%] bg-[#fff9db]"></div>
+        <div class="hologram-orb w-[700px] h-[700px] top-[40%] right-[10%] bg-[#d4edda]"></div>
+        <div class="hologram-orb w-[500px] h-[500px] bottom-[10%] left-[20%] bg-[#e0f7fa]"></div>
+        <div class="hologram-orb w-[450px] h-[450px] top-[10%] left-[50%] bg-[#FFB5C5]"></div>
+    </div>
+
+    <!-- 고성능 플로팅 내비게이션 바 -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-16 z-50 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-lg px-6 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500 font-serif">So-young.L</span>
+            <span class="bg-brandGreen/10 text-brandGreen text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-widest">Growth Mate</span>
+        </a>
+        <!-- 데스크탑 메뉴 -->
+        <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
+            <a href="index.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="home">홈</a>
+            <a href="archive.html" class="nav-link active-link hover:text-emerald-600 transition-colors" data-page="archive">아카이브</a>
+            <a href="lifestyle.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="lifestyle">라이프스타일</a>
+        </nav>
+
+        <!-- 모바일 메뉴 토글 버튼 -->
+        <button class="md:hidden text-slate-700 p-2" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3">
+            <button onclick="copyEmail()" class="text-xs bg-slate-900/5 hover:bg-slate-900/10 active:scale-95 text-slate-800 font-bold px-4 py-2 rounded-full border border-slate-900/10 transition-all flex items-center gap-2">
+                <i class="fa-regular fa-envelope"></i> 이메일 복사
+            </button>
+            <a href="index.html#rolling" class="text-xs bg-brandGreen text-white font-bold px-4 py-2.5 rounded-full hover:bg-emerald-600 active:scale-95 transition-all shadow-md">
+                인사 남기기
+            </a>
+        </div>
+    </header>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] bg-white/90 backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/60 z-40 flex-col gap-4 hidden md:hidden transition-all duration-300">
+        <a href="index.html" class="py-3 px-4 rounded-xl hover:bg-slate-100 font-bold text-slate-700">홈</a>
+        <a href="archive.html" class="py-3 px-4 rounded-xl bg-brandGreen/10 text-brandGreen font-bold">아카이브</a>
+        <a href="lifestyle.html" class="py-3 px-4 rounded-xl hover:bg-slate-100 font-bold text-slate-700">라이프스타일</a>
+    </div>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="w-full relative pt-32 pb-24 px-6 lg:px-16 max-w-7xl mx-auto space-y-24">
+        
+        <!-- 히어로 성격의 소개 타이틀 (좌측 정렬 구조 및 크기 계층 최적화) -->
+        <section class="text-left max-w-4xl py-12 space-y-6">
+            <div class="inline-flex items-center gap-2.5 bg-white/70 backdrop-blur-sm border border-white px-4 py-2 rounded-full shadow-sm">
+                <span class="text-xs font-bold text-slate-600 tracking-wider">📁 MY HISTORY & FUTURE</span>
+            </div>
+            <div class="space-y-4">
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight font-serif italic text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-brandGreen leading-none pb-2">
+                    Archive
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 leading-tight">
+                    "어제보다 오늘 더 나아지는 과정"
+                </h2>
+                <p class="text-sm md:text-base text-slate-500 font-medium">
+                    저는 이런 경험을 해봤어요.
+                </p>
+            </div>
+            <div class="h-1.5 w-16 bg-gradient-to-r from-brandGreen to-brandYellow rounded-full"></div>
+        </section>
+
+        <!-- [학업 및 커리어] 섹션 (수직 타임라인 구성) -->
+        <section class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-10 justify-center md:justify-start">
+                <div class="w-10 h-10 bg-brandGreen/10 rounded-2xl flex items-center justify-center text-brandGreen">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-950 tracking-tight">학업 및 커리어</h2>
+            </div>
+
+            <!-- 타임라인 컨테이너 (여유로운 테두리와 둥근 모서리가 가미된 프리미엄 쇼케이스 패널) -->
+            <div class="glow-card p-8 md:p-12 rounded-3xl border border-white/80 shadow-2xl relative overflow-hidden">
+                <div class="absolute w-[150%] h-[150%] -top-[25%] -left-[25%] bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.2)_0%,_transparent_60%)] pointer-events-none"></div>
+                
+                <!-- 타임라인 선 자체를 굵고 여유로운 둥근 모서리 트랙으로 직접 디자인하여 구조 확장 -->
+                <div class="relative pl-10 md:pl-14 ml-4 md:ml-6 space-y-14 before:absolute before:left-0 before:top-4 before:bottom-4 before:w-1.5 before:bg-gradient-to-b before:from-brandGreen before:via-brandPink before:to-brandMint before:rounded-full">
+                    
+                    <!-- 타임라인 아이템 1: 컴퓨터공학 학사 졸업 -->
+                    <div class="relative space-y-2">
+                        <!-- 타임라인 노드 아이콘 (둥근 라인 센터에 정밀 매칭 조정) -->
+                        <div class="absolute left-[-43px] md:left-[-59px] top-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-white border-4 border-brandGreen flex items-center justify-center shadow-md">
+                            <div class="w-2 h-2 rounded-full bg-brandGreen"></div>
+                        </div>
+                        <div class="bg-white/40 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-lg font-bold text-slate-900">2025 컴퓨터공학 학사 졸업</h3>
+                                <span class="text-xs font-extrabold text-brandGreen bg-brandGreen/10 px-3 py-1 rounded-full w-max">Academic</span>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                컴퓨터 공학적 지식의 뼈대를 다지며 효율적인 알고리즘 설계와 데이터 구조, 시스템 아키텍처에 대한 전반을 학습하며 기술적 깊이를 쌓았습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 2: Java/Spring 부트캠프 -->
+                    <div class="relative space-y-2">
+                        <!-- 타임라인 노드 아이콘 (둥근 라인 센터에 정밀 매칭 조정) -->
+                        <div class="absolute left-[-43px] md:left-[-59px] top-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-white border-4 border-amber-300 flex items-center justify-center shadow-md">
+                            <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                        </div>
+                        <div class="bg-white/40 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-lg font-bold text-slate-900">Java/Spring 기반 백엔드 개발 부트캠프 수료</h3>
+                                <span class="text-xs font-extrabold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full w-max">Bootcamp</span>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                백엔드 개발에 관심을 가지고 공부했어요. 지금은 더 다양한 분야를 경험해보고 싶어요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 3: 인턴십 -->
+                    <div class="relative space-y-2">
+                        <!-- 타임라인 노드 아이콘 (둥근 라인 센터에 정밀 매칭 조정) -->
+                        <div class="absolute left-[-43px] md:left-[-59px] top-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-white border-4 border-rose-300 flex items-center justify-center shadow-md">
+                            <div class="w-2 h-2 rounded-full bg-rose-400"></div>
+                        </div>
+                        <div class="bg-white/40 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-lg font-bold text-slate-900">인턴십 수행</h3>
+                                <span class="text-xs font-extrabold text-rose-500 bg-rose-500/10 px-3 py-1 rounded-full w-max">Internship</span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700">
+                                - 데이터 분석
+                            </p>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                데이터를 수집하고 개선을 위한 아이디어를 도출해왔어요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 4: 자격증 보유 -->
+                    <div class="relative space-y-2">
+                        <!-- 타임라인 노드 아이콘 (둥근 라인 센터에 정밀 매칭 조정) -->
+                        <div class="absolute left-[-43px] md:left-[-59px] top-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-white border-4 border-[#e0f7fa] flex items-center justify-center shadow-md">
+                            <div class="w-2 h-2 rounded-full bg-teal-400"></div>
+                        </div>
+                        <div class="bg-white/40 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-sm hover:translate-y-[-4px] hover:shadow-md transition-all duration-300 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-lg font-bold text-slate-900">자격증 수집 중 ··🤸‍♀️</h3>
+                                <span class="text-xs font-extrabold text-teal-600 bg-teal-500/10 px-3 py-1 rounded-full w-max">License</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-bold bg-white border border-slate-200/60 px-3.5 py-2 rounded-full text-slate-600 shadow-sm">
+                                    💻 정보처리기사
+                                </span>
+                                <span class="text-xs font-bold bg-white border border-slate-200/60 px-3.5 py-2 rounded-full text-slate-600 shadow-sm">
+                                    📊 SQL 개발자 (SQLD)
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                다음 목표는 SW역량테스트 B형!
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- [성장의 방향성] 섹션 -->
+        <section class="max-w-4xl mx-auto space-y-10">
+            <div class="flex items-center gap-3 justify-center md:justify-start">
+                <div class="w-10 h-10 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-500">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-950 tracking-tight">성장의 방향성</h2>
+            </div>
+
+            <!-- 성장을 위한 영롱한 비주얼 카드 -->
+            <div class="glow-card p-8 md:p-12 rounded-3xl shadow-xl border border-white/80 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- 원형 회전 효과 데코레이션 -->
+                <div class="absolute w-[150%] h-[150%] -top-[25%] -left-[25%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/30 via-transparent to-transparent pointer-events-none"></div>
+
+                <!-- 3D 나침반/스타 데코레이션 (Blink 영감의 오리지널 SVG 설계) -->
+                <div class="w-32 h-32 md:w-44 md:h-44 flex-shrink-0 flex items-center justify-center perspective-container">
+                    <svg class="floating-art pointer-events-none drop-shadow-[0_20px_35px_rgba(255,181,197,0.35)]" width="130" height="130" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="roseToMint" x1="50" y1="20" x2="150" y2="180" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFB5C5" />
+                                <stop offset="50%" stop-color="#fff9db" />
+                                <stop offset="100%" stop-color="#8bc34a" />
+                            </linearGradient>
+                            <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#8bc34a" flood-opacity="0.18" />
+                            </filter>
+                        </defs>
+                        <g filter="url(#soft-glow)">
+                            <path d="M 100,20 Q 100,80 40,100 L 100,100 Z" fill="url(#roseToMint)" />
+                            <path d="M 100,20 Q 100,80 160,100 L 100,100 Z" fill="url(#roseToMint)" opacity="0.9" />
+                            <path d="M 100,180 Q 100,120 40,100 L 100,100 Z" fill="url(#roseToMint)" opacity="0.8" />
+                            <path d="M 100,180 Q 100,120 160,100 L 100,100 Z" fill="url(#roseToMint)" opacity="0.95" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 텍스트 영역 -->
+                <div class="space-y-6 text-center md:text-left">
+                    <span class="text-xs font-black text-brandGreen bg-brandGreen/10 px-4 py-1.5 rounded-full tracking-widest uppercase">Exploration Mindset</span>
+                    <h3 class="text-3xl font-black text-slate-900 leading-snug">
+                        "관심 도메인: 성장을 위한 탐색 중!"
+                    </h3>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        정해진 한계를 긋기보다, 무한한 스펙트럼 속에서 끊임없이 학습하고 나아가는 것을 즐깁니다. 
+                        <br class="hidden md:inline"/>
+                        앞으로 어떤 도메인에서 선한 긍정적 임팩트와 솔루션을 만들어나갈지 깊이 탐색하고 빌드업하는 중입니다.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                        <!-- <span class="text-xs bg-white text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm font-bold">✨ 백엔드 엔지니어링</span>
+                        <span class="text-xs bg-white text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm font-bold">📊 데이터 모델링</span>
+                        <span class="text-xs bg-white text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200 shadow-sm font-bold">💡 서비스 융합 마케팅</span> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 프리미엄 하단 푸터 바 -->
+    <footer class="bg-slate-900 text-white/90 py-16 px-6 lg:px-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="space-y-4 text-center md:text-left">
+                <h3 class="text-2xl font-black font-serif italic text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-[#fff9db]">So-young.L</h3>
+                <p class="text-xs text-slate-400 max-w-md leading-relaxed">
+                    어려운 일이 있더라도 결국 성장하는 밑거름이 될 거라 믿으며,<br/>
+                    오늘 하루도 기쁘게 한 단계 전진합니다.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+                <!-- 이메일 문의 위젯 -->
+                <div class="flex items-center gap-3 bg-slate-800/60 border border-slate-700/50 p-4 rounded-2xl w-full sm:w-auto">
+                    <div class="w-10 h-10 bg-[#e0f7fa] text-slate-900 rounded-xl flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-extrabold uppercase">Contact Email</span>
+                        <a href="mailto:soo7132@naver.com" class="text-sm font-bold text-slate-100 hover:underline">soo7132@naver.com</a>
+                    </div>
+                </div>
+                
+                <!-- 퀵 액션 이메일 복사 -->
+                <button onclick="copyEmail()" class="w-full sm:w-auto bg-brandGreen text-white font-extrabold px-6 py-3.5 rounded-2xl hover:bg-emerald-600 active:scale-95 transition-all shadow-md text-xs">
+                    이메일 주소 간편 복사
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-slate-800/80 mt-12 pt-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 Lee So-young. Designed for Class Growth & Happiness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 실시간 플로팅 프리미엄 토스트 시스템 -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-[9999] bg-slate-900 text-white rounded-2xl px-6 py-4 shadow-2xl border border-slate-700/50 flex items-center gap-3 -translate-y-10 opacity-0 pointer-events-none transition-all duration-500 ease-in-out">
+        <div class="w-8 h-8 rounded-full bg-brandGreen/20 text-brandGreen flex items-center justify-center text-sm">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h5 class="text-xs font-black text-slate-100" id="toastTitle">메시지 제목</h5>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="toastMessage">세부 안내 텍스트</p>
+        </div>
+    </div>
+
+    <!-- 인터랙티브 스크립트 모음 -->
+    <script>
+        // 1. 마우스 위치 연동 오로라 무빙 효과
+        const orbs = document.querySelectorAll('.hologram-orb');
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 15;
+                orb.style.transform = `translate(${x / speed}vw, ${y / speed}vh)`;
+            });
+        });
+
+        // 2. 모바일 내비게이션 토글 제어
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // 3. 커스텀 토스트 알림 기능
+        function showToast(title, msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = msg;
+
+            toast.classList.remove('opacity-0', '-translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-10', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // 4. 이메일 클립보드 복사 유틸
+        function copyEmail() {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = "soo7132@naver.com";
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast('📬 이메일이 복사되었습니다!', '주소(soo7132@naver.com)가 클립보드에 안전하게 복사되었습니다.');
+        }
+    </script>
+</body>
+</html>
