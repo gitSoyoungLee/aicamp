@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이소영 | Lifestyle</title>
+    
+    <!-- 프리미엄 폰트 패밀리 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- 테일윈드 CSS 라이브러리 탑재 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 아이콘 팩 (FontAwesome) 탑재 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 테일윈드 세부 테마 컬러 확장 설정 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#FFB5C5',
+                        brandGreen: '#8bc34a',
+                        brandMint: '#e0f7fa',
+                        brandYellow: '#fff9db',
+                        darkMain: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 프리미엄 디자인 토큰 스타일 정의 -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 크롬 브라우저 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 3D 원근법 공간 적용 */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        /* 무빙 홀로그램 메시 배경 */
+        .hologram-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 249, 219, 0.75) 0%, rgba(224, 247, 250, 0.6) 50%, rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        .hologram-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.45;
+            mix-blend-mode: color-burn;
+            transition: transform 1.2s cubic-bezier(0.1, 0.8, 0.3, 1);
+            pointer-events: none;
+        }
+
+        /* 글래스모피즘 카드 테마 */
+        .glow-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(139, 195, 74, 0.1);
+            border-color: rgba(139, 195, 74, 0.3);
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        /* 3D 자율 무한 무중력 플로팅 효과 */
+        @keyframes gravityFree {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .floating-art {
+            animation: gravityFree 5s ease-in-out infinite;
+        }
+
+        /* 액티브 링크 스타일 */
+        .active-link {
+            color: #8bc34a !important;
+            font-weight: 700;
+            position: relative;
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #8bc34a;
+            border-radius: 99px;
+        }
+
+        /* 레코드판 무한 회전 키프레임 */
+        @keyframes spinDisk {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .disk-spin {
+            animation: spinDisk 8s linear infinite;
+        }
+
+        /* 프리미엄 이퀄라이저 바 애니메이션 */
+        @keyframes bounceBar {
+            0%, 100% { height: 4px; }
+            50% { height: 28px; }
+        }
+        .equalizer-bar {
+            width: 3px;
+            background-color: #8bc34a;
+            border-radius: 99px;
+            height: 4px;
+        }
+        .music-playing .equalizer-bar:nth-child(1) { animation: bounceBar 0.8s ease-in-out infinite; }
+        .music-playing .equalizer-bar:nth-child(2) { animation: bounceBar 1.1s ease-in-out infinite 0.2s; }
+        .music-playing .equalizer-bar:nth-child(3) { animation: bounceBar 0.7s ease-in-out infinite 0.1s; }
+        .music-playing .equalizer-bar:nth-child(4) { animation: bounceBar 1.3s ease-in-out infinite 0.4s; }
+        .music-playing .equalizer-bar:nth-child(5) { animation: bounceBar 0.9s ease-in-out infinite 0.3s; }
+    </style>
+</head>
+<body class="font-sans text-darkMain bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- 실시간 마우스 추적 및 모션 오로라 백드롭 -->
+    <div class="hologram-canvas" id="hologramBg">
+        <div class="hologram-orb w-[600px] h-[600px] -top-[10%] -left-[10%] bg-[#fff9db]"></div>
+        <div class="hologram-orb w-[700px] h-[700px] top-[40%] right-[10%] bg-[#d4edda]"></div>
+        <div class="hologram-orb w-[500px] h-[500px] bottom-[10%] left-[20%] bg-[#e0f7fa]"></div>
+        <div class="hologram-orb w-[450px] h-[450px] top-[10%] left-[50%] bg-[#FFB5C5]"></div>
+    </div>
+
+    <!-- 고성능 플로팅 내비게이션 바 -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-16 z-50 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-lg px-6 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500 font-serif">So-young.L</span>
+            <span class="bg-brandGreen/10 text-brandGreen text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-widest">Growth Mate</span>
+        </a>
+        <!-- 데스크탑 메뉴 (라이프스타일 강조) -->
+        <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
+            <a href="index.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="home">홈</a>
+            <a href="archive.html" class="nav-link hover:text-emerald-600 transition-colors" data-page="archive">아카이브</a>
+            <a href="lifestyle.html" class="nav-link active-link hover:text-emerald-600 transition-colors" data-page="lifestyle">라이프스타일</a>
+        </nav>
+
+        <!-- 모바일 메뉴 토글 버튼 -->
+        <button class="md:hidden text-slate-700 p-2" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3">
+            <button onclick="copyEmail()" class="text-xs bg-slate-900/5 hover:bg-slate-900/10 active:scale-95 text-slate-800 font-bold px-4 py-2 rounded-full border border-slate-900/10 transition-all flex items-center gap-2">
+                <i class="fa-regular fa-envelope"></i> 이메일 복사
+            </button>
+            <a href="index.html#rolling" class="text-xs bg-brandGreen text-white font-bold px-4 py-2.5 rounded-full hover:bg-emerald-600 active:scale-95 transition-all shadow-md">
+                인사 남기기
+            </a>
+        </div>
+    </header>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] bg-white/90 backdrop-blur-lg rounded-3xl p-6 shadow-xl border border-white/60 z-40 flex-col gap-4 hidden md:hidden transition-all duration-300">
+        <a href="index.html" class="py-3 px-4 rounded-xl hover:bg-slate-100 font-bold text-slate-700">홈</a>
+        <a href="archive.html" class="py-3 px-4 rounded-xl hover:bg-slate-100 font-bold text-slate-700">아카이브</a>
+        <a href="lifestyle.html" class="py-3 px-4 rounded-xl bg-brandGreen/10 text-brandGreen font-bold">라이프스타일</a>
+    </div>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="w-full relative pt-32 pb-24 px-6 lg:px-16 max-w-7xl mx-auto space-y-24">
+        
+        <!-- 히어로 소개 타이틀 (좌측 정렬 레이아웃) -->
+        <section class="text-left max-w-4xl py-12 space-y-6">
+            <div class="inline-flex items-center gap-2.5 bg-white/70 backdrop-blur-sm border border-white px-4 py-2 rounded-full shadow-sm">
+                <span class="text-xs font-bold text-slate-600 tracking-wider">🌿 MY WARM TEMPERATURE</span>
+            </div>
+            <div class="space-y-4">
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight font-serif italic text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-brandGreen leading-none pb-2">
+                    Lifestyle
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 leading-tight">
+                    "나를 구성하는 따뜻한 온도"
+                </h2>
+                <p class="text-sm md:text-base text-slate-500 font-medium">
+                    제가 좋아하는 것들만 모아놨어요.
+                </p>
+            </div>
+            <div class="h-1.5 w-16 bg-gradient-to-r from-brandGreen to-brandYellow rounded-full"></div>
+        </section>
+
+        <!-- [Music] 섹션 (2단 배치: 좌측 메시지, 우측 가상 뮤직 플레이어) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- 좌측 메시지 설명 영역 -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">Today's Music</span>
+                </div>
+                <h2 class="text-3xl font-black text-slate-900 leading-tight">
+                    오늘의 노래 추천
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                    출퇴근 길에 항상 노래를 듣고 있어요. <br> 여러 장르의 노래를 좋아합니다.
+                </p>
+            </div>
+
+            <!-- 우측 인터랙티브 뮤직 플레이어 UI (60FPS 회전, 가상 이퀄라이저 결합) -->
+            <div class="lg:col-span-6 flex justify-center perspective-container">
+                <div id="musicPlayer" class="w-full max-w-[420px] glow-card rounded-3xl p-6 shadow-2xl border border-white/80 relative flex flex-col justify-between overflow-hidden">
+                    
+                    <!-- 플레이어 배경 데코 오로라 블러 -->
+                    <div class="absolute w-[150%] h-[150%] -top-[25%] -left-[25%] bg-[radial-gradient(ellipse_at_center,_rgba(255,249,219,0.35)_0%,_transparent_65%)] pointer-events-none"></div>
+
+                    <!-- 플레이어 탑 바 -->
+                    <div class="flex items-center justify-between z-10 mb-6">
+                        <span class="text-[10px] font-black text-slate-400 bg-white/80 px-2.5 py-1 rounded-full shadow-inner uppercase tracking-wider">Now Playing</span>
+                        <!-- 춤추는 이퀄라이저 바 묶음 -->
+                        <div class="flex items-end gap-1 h-8" id="eqContainer">
+                            <span class="equalizer-bar"></span>
+                            <span class="equalizer-bar"></span>
+                            <span class="equalizer-bar"></span>
+                            <span class="equalizer-bar"></span>
+                            <span class="equalizer-bar"></span>
+                        </div>
+                    </div>
+
+                    <!-- 앨범 아트 및 디스크 메인 비주얼 영역 -->
+                    <div class="flex items-center gap-6 z-10 my-4">
+                        <!-- 회전할 디스크 턴테이블 테마 -->
+                        <div class="relative w-32 h-32 flex-shrink-0">
+                            <!-- 레코드판 블랙 바이닐 -->
+                            <div id="vinylDisk" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center shadow-lg transition-transform duration-500 relative">
+                                <!-- 레코드 나선 표현 링들 -->
+                                <div class="absolute inset-2 border border-slate-800/40 rounded-full"></div>
+                                <div class="absolute inset-4 border border-slate-800/20 rounded-full"></div>
+                                <div class="absolute inset-6 border border-slate-800/40 rounded-full"></div>
+                                <div class="absolute inset-8 border border-slate-800/20 rounded-full"></div>
+                                <!-- 중앙 실제 앨범 아트 이미지 (라벨 회전) -->
+                                <div class="w-14 h-14 rounded-full overflow-hidden border border-slate-900 shadow-md flex items-center justify-center bg-slate-800">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf70FD0TMTa4SNqgL41OhaxULzc3X0KdzNWofb7LSz5-jvRFnPYBhDmoc&s=10" alt="Coldplay Yellow Cover" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/f59e0b/ffffff?text=Yellow'">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 곡 메타 정보 -->
+                        <div class="space-y-1">
+                            <h3 class="text-xl font-bold text-slate-900">Yellow</h3>
+                            <p class="text-xs font-semibold text-brandGreen">Coldplay</p>
+                            <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Album: Parachutes (2000)</p>
+                            <span class="inline-block mt-2 text-[9px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md font-bold">#따뜻함 #희망 #밝은노란빛</span>
+                        </div>
+                    </div>
+
+                    <!-- 재생 바 가이드 -->
+                    <div class="space-y-2 z-10 mt-6">
+                        <div class="w-full bg-slate-200/50 rounded-full h-1.5 relative overflow-hidden cursor-pointer" id="progressBarContainer">
+                            <div id="playProgressBar" class="bg-brandGreen h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                            <span id="currentTime">00:00</span>
+                            <span>04:29</span>
+                        </div>
+                    </div>
+
+                    <!-- 플레이어 하단 조작 패널 -->
+                    <div class="flex items-center justify-center gap-6 mt-6 z-10">
+                        <button class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all flex items-center justify-center active:scale-90">
+                            <i class="fa-solid fa-backward-step text-sm"></i>
+                        </button>
+                        <!-- 메인 재생/일시정지 트리거 버튼 -->
+                        <button id="playBtn" class="w-14 h-14 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-xl flex items-center justify-center transition-all active:scale-95">
+                            <i id="playIcon" class="fa-solid fa-play text-xl translate-x-0.5"></i>
+                        </button>
+                        <button class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all flex items-center justify-center active:scale-90">
+                            <i class="fa-solid fa-forward-step text-sm"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- [Hobbies] 섹션 (취미생활 - 펜팔, 독서, 글쓰기) -->
+        <section class="space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-brandGreen font-bold text-xs uppercase tracking-widest bg-brandGreen/10 px-4 py-1.5 rounded-full">HOBBIES & LIKES</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                    저의 일상을 채우는 조각들
+                </h2>
+                <div class="h-1.5 w-16 bg-gradient-to-r from-brandGreen to-brandYellow mx-auto rounded-full"></div>
+            </div>
+
+            <!-- 세로형 그리드 구조 (펜팔, 글쓰기 / 북 큐레이션 통합) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- 1. 펜팔 (Analog Penpal) -->
+                <div class="glow-card p-8 rounded-3xl space-y-5 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-900">아날로그 펜팔 ✉️</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed font-medium">
+                            전 세계 친구들과 종이 엽서와 정성스런 손 편지를 주고받으며 소통하는 것을 참 좋아해요.<br/><br/>
+                            각기 다른 시간과 다른 공간 속에서 살아가는 멀리 있는 친구들과 사소한 일상, 생각들을 나누며 아날로그 감성이 주는 특별한 온도를 즐깁니다.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-rose-500">
+                        <i class="fa-solid fa-globe"></i> 경계를 넘은 다정한 교류
+                    </div>
+                </div>
+
+                <!-- 2. 에세이/글쓰기 (Writing) -->
+                <div class="glow-card p-8 rounded-3xl space-y-5 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-900">꾸준한 일기 쓰기 📝</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed font-medium">
+                            아무리 바쁜 날에도 하루 동안 느꼈던 생각, 감정들을 짤막하게나마 다이어리에 직접 기록하려고 노력해요.<br/><br/>
+                            스쳐 지나가는 순간들을 나의 소중한 문장으로 온전히 새기다 보면, 흩어지던 제 본모습을 다시 차분히 되찾아가는 따뜻한 성장의 기쁨을 느끼게 됩니다.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-600">
+                        <i class="fa-solid fa-pen-nib"></i> 문장으로 깊어지는 오늘 하루
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 독서 및 북 큐레이션 (Reading Gallery) -->
+            <div class="max-w-5xl mx-auto space-y-8">
+                <div class="flex items-center gap-3 justify-center md:justify-start">
+                    <div class="w-10 h-10 bg-[#e0f7fa] text-teal-600 rounded-2xl flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">독서: "기록으로 남기는 문장들"</h3>
+                        <p class="text-xs text-slate-400 font-bold mt-0.5">특히 몰입감 높은 소설 장르를 아주 선호해요.</p>
+                    </div>
+                </div>
+
+                <!-- 3D 갤러리 북 카드 레이아웃 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- 책 1: 천 개의 파랑 -->
+                    <div class="glow-card p-6 rounded-3xl flex flex-col justify-between space-y-6 hover:-translate-y-2 transition-all duration-300">
+                        <!-- 책 표지 실제 이미지 -->
+                        <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-slate-100 flex items-center justify-center relative">
+                            <img src="https://image.aladin.co.kr/product/28542/92/cover500/k152835237_1.jpg" alt="천 개의 파랑" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x400/e0f7fa/0f172a?text=천+개의+파랑'">
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-base text-slate-800">천 개의 파랑</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                로봇과 경주마를 통해 따뜻한 연대와 사랑을 가르쳐주는 인생 소설입니다. 온기가 필요한 분들께 강력히 추천해요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 책 2: 가면산장 살인사건 -->
+                    <div class="glow-card p-6 rounded-3xl flex flex-col justify-between space-y-6 hover:-translate-y-2 transition-all duration-300">
+                        <!-- 책 표지 실제 이미지 -->
+                        <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-slate-100 flex items-center justify-center relative">
+                            <img src="https://image.aladin.co.kr/product/4745/51/cover500/899098257x_2.jpg" alt="가면산장 살인사건" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x400/1e293b/ffffff?text=가면산장+살인사건'">
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-base text-slate-800">가면산장 살인사건</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                미스터리의 거장 히가시노 게이고의 짜릿한 밀실 스릴러로, 반전 끝에 느껴지는 지적인 몰입도가 백미입니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 책 3: 칵테일, 러브, 좀비 -->
+                    <div class="glow-card p-6 rounded-3xl flex flex-col justify-between space-y-6 hover:-translate-y-2 transition-all duration-300">
+                        <!-- 책 표지 실제 이미지 -->
+                        <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-slate-100 flex items-center justify-center relative">
+                            <img src="https://image.yes24.com/goods/89913383/XL" alt="칵테일, 러브, 좀비" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x400/FFB5C5/0f172a?text=칵테일+러브+좀비'">
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-base text-slate-800">칵테일, 러브, 좀비</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                기괴하면서도 어딘가 아련하고 정이 느껴지는 조예은 작가 특유의 독창적인 세계관이 돋보이는 단편 소설집입니다.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 프리미엄 하단 푸터 바 -->
+    <footer class="bg-slate-900 text-white/90 py-16 px-6 lg:px-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="space-y-4 text-center md:text-left">
+                <h3 class="text-2xl font-black font-serif italic text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-[#fff9db]">So-young.L</h3>
+                <p class="text-xs text-slate-400 max-w-md leading-relaxed">
+                    어려운 일이 있더라도 결국 성장하는 밑거름이 될 거라 믿으며,<br/>
+                    오늘 하루도 기쁘게 한 단계 전진합니다.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+                <!-- 이메일 문의 위젯 -->
+                <div class="flex items-center gap-3 bg-slate-800/60 border border-slate-700/50 p-4 rounded-2xl w-full sm:w-auto">
+                    <div class="w-10 h-10 bg-[#e0f7fa] text-slate-900 rounded-xl flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-extrabold uppercase">Contact Email</span>
+                        <a href="mailto:soo7132@naver.com" class="text-sm font-bold text-slate-100 hover:underline">soo7132@naver.com</a>
+                    </div>
+                </div>
+                
+                <!-- 퀵 액션 이메일 복사 -->
+                <button onclick="copyEmail()" class="w-full sm:w-auto bg-brandGreen text-white font-extrabold px-6 py-3.5 rounded-2xl hover:bg-emerald-600 active:scale-95 transition-all shadow-md text-xs">
+                    이메일 주소 간편 복사
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-slate-800/80 mt-12 pt-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 Lee So-young. Designed for Class Growth & Happiness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 실시간 플로팅 프리미엄 토스트 시스템 -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-[9999] bg-slate-900 text-white rounded-2xl px-6 py-4 shadow-2xl border border-slate-700/50 flex items-center gap-3 -translate-y-10 opacity-0 pointer-events-none transition-all duration-500 ease-in-out">
+        <div class="w-8 h-8 rounded-full bg-brandGreen/20 text-brandGreen flex items-center justify-center text-sm">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h5 class="text-xs font-black text-slate-100" id="toastTitle">메시지 제목</h5>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="toastMessage">세부 안내 텍스트</p>
+        </div>
+    </div>
+
+    <!-- 인터랙티브 스크립트 모음 -->
+    <script>
+        // 1. 마우스 위치 연동 오로라 무빙 효과
+        const orbs = document.querySelectorAll('.hologram-orb');
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 15;
+                orb.style.transform = `translate(${x / speed}vw, ${y / speed}vh)`;
+            });
+        });
+
+        // 2. 모바일 내비게이션 토글 제어
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // 3. 커스텀 토스트 알림 기능
+        function showToast(title, msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = msg;
+
+            toast.classList.remove('opacity-0', '-translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-10', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // 4. 이메일 클립보드 복사 유틸
+        function copyEmail() {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = "soo7132@naver.com";
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast('📬 이메일이 복사되었습니다!', '주소(soo7132@naver.com)가 클립보드에 안전하게 복사되었습니다.');
+        }
+
+        // 5. 인터랙티브 뮤직 플레이어 로직
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const vinylDisk = document.getElementById('vinylDisk');
+        const musicPlayer = document.getElementById('musicPlayer');
+        const progressBar = document.getElementById('playProgressBar');
+        const currentTimeEl = document.getElementById('currentTime');
+
+        let isPlaying = false;
+        let progressPercent = 0;
+        let progressInterval = null;
+        let elapsedSeconds = 0;
+        const totalDurationSeconds = 269; // 4분 29초
+
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = seconds % 60;
+            return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        }
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                // 재생 활성화
+                playIcon.className = "fa-solid fa-pause text-xl";
+                vinylDisk.classList.add('disk-spin');
+                musicPlayer.classList.add('music-playing');
+                showToast('🎵 Coldplay - Yellow', '가상의 감성 음악 연주와 오로라 이퀄라이저가 시작됩니다.');
+
+                progressInterval = setInterval(() => {
+                    elapsedSeconds++;
+                    if (elapsedSeconds > totalDurationSeconds) {
+                        // 곡이 끝났을 경우 자동 정지
+                        elapsedSeconds = 0;
+                        clearInterval(progressInterval);
+                        isPlaying = false;
+                        playIcon.className = "fa-solid fa-play text-xl translate-x-0.5";
+                        vinylDisk.classList.remove('disk-spin');
+                        musicPlayer.classList.remove('music-playing');
+                        progressBar.style.width = '0%';
+                        currentTimeEl.textContent = '00:00';
+                        return;
+                    }
+                    // 프로그레스 바 전진
+                    const pct = (elapsedSeconds / totalDurationSeconds) * 100;
+                    progressBar.style.width = `${pct}%`;
+                    currentTimeEl.textContent = formatTime(elapsedSeconds);
+                }, 1000);
+
+            } else {
+                // 재생 일시 정지
+                playIcon.className = "fa-solid fa-play text-xl translate-x-0.5";
+                vinylDisk.classList.remove('disk-spin');
+                musicPlayer.classList.remove('music-playing');
+                clearInterval(progressInterval);
+            }
+        });
+    </script>
+</body>
+</html>
