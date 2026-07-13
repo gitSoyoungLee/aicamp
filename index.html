@@ -71,7 +71,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            z-index: -1;
+            z-index: -10;
             overflow: hidden;
             background: radial-gradient(circle at 10% 20%, rgba(255, 249, 219, 0.75) 0%, rgba(224, 247, 250, 0.6) 50%, rgba(255, 255, 255, 0.9) 100%);
         }
@@ -167,6 +167,24 @@
         .btn-premium:active {
             transform: scale(0.96) translateY(1px);
         }
+
+        /* 파티클 애니메이션 */
+        .particle {
+            position: absolute;
+            background: rgba(208, 255, 79, 0.9);/* 좀 더 잘 보이게 흰색 강도를 높임 */
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10; /* 홀로그램 오브젝트보다 위에 위치 */
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+        }
+
     </style>
 </head>
 <body class="font-sans text-darkMain bg-slate-50 antialiased overflow-x-hidden">
@@ -177,6 +195,12 @@
         <div class="hologram-orb w-[700px] h-[700px] top-[40%] right-[10%] bg-[#d4edda]"></div>
         <div class="hologram-orb w-[500px] h-[500px] bottom-[10%] left-[20%] bg-[#e0f7fa]"></div>
         <div class="hologram-orb w-[450px] h-[450px] top-[10%] left-[50%] bg-[#FFB5C5]"></div>
+        <!-- 파티클 생성 -->
+        <div class="particle w-2 h-2" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle w-3 h-3" style="top: 40%; left: 30%; animation-delay: 2s;"></div>
+        <div class="particle w-1.5 h-1.5" style="top: 70%; left: 50%; animation-delay: 5s;"></div>
+        <div class="particle w-2.5 h-2.5" style="top: 10%; left: 80%; animation-delay: 8s;"></div>
+        <div class="particle w-2 h-2" style="top: 80%; left: 90%; animation-delay: 11s;"></div>
     </div>
 
     <!-- 고성능 플로팅 내비게이션 바 -->
